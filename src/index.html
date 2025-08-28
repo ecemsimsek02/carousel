@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erişilebilir TypeScript Carousel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Carousel Denemesi</h1>
+            <p>TypeScript ile Carousel</p>
+        </header>
+
+        <!-- Carousel Container -->
+        <div class="carousel-wrapper">
+            <div 
+                class="carousel" 
+                id="carousel" 
+                role="region" 
+                aria-label="Resim carousel'i - 5 slayt"
+                aria-roledescription="carousel"
+                tabindex="0"
+            >
+                <!-- Live Region for Announcements -->
+                <div 
+                    id="carouselAnnouncements" 
+                    aria-live="polite" 
+                    aria-atomic="true"
+                    class="sr-only">
+                </div>
+
+                <!-- Carousel Controls Info -->
+                <div id="carouselInstructions" class="sr-only">
+                    Sol ve sağ ok tuşları ile navigasyon yapabilirsiniz. 
+                    Boşluk tuşu ile otomatik oynatmayı durdurup başlatabilirsiniz.
+                </div>
+
+                <!-- Slides Container -->
+                <div 
+                    class="carousel-track" 
+                    id="carouselTrack"
+                    role="group"
+                    aria-label="Carousel slaytları"
+                    aria-describedby="carouselInstructions"
+                >
+                    <div 
+                        class="carousel-slide active" 
+                        data-color="#10b981"
+                        role="group"
+                        aria-roledescription="slayt"
+                        aria-label="1 / 5"
+                        id="slide-0"
+                        tabindex="-1"
+                    >
+                        <div class="slide-gradient" aria-hidden="true"></div>
+                        <div class="slide-content">
+                            <div class="slide-icon" aria-hidden="true">🌲</div>
+                            <h2 id="slide-0-title">Doğa ve Huzur</h2>
+                            <p id="slide-0-desc">Doğanın büyüleyici güzelliği ve sakinleştirici etkisi ile iç huzuru bulun.</p>
+                        </div>
+                    </div>
+                    
+                    <div 
+                        class="carousel-slide" 
+                        data-color="#3b82f6"
+                        role="group"
+                        aria-roledescription="slayt"
+                        aria-label="2 / 5"
+                        id="slide-1"
+                        tabindex="-1"
+                        aria-hidden="true"
+                    >
+                        <div class="slide-gradient" aria-hidden="true"></div>
+                        <div class="slide-content">
+                            <div class="slide-icon" aria-hidden="true">🏙️</div>
+                            <h2 id="slide-1-title">Şehir Hayatı</h2>
+                            <p id="slide-1-desc">Modern şehir yaşamının dinamizmi ve sınırsız olanakları keşfedin.</p>
+                        </div>
+                    </div>
+                    
+                    <div 
+                        class="carousel-slide" 
+                        data-color="#8b5cf6"
+                        role="group"
+                        aria-roledescription="slayt"
+                        aria-label="3 / 5"
+                        id="slide-2"
+                        tabindex="-1"
+                        aria-hidden="true"
+                    >
+                        <div class="slide-gradient" aria-hidden="true"></div>
+                        <div class="slide-content">
+                            <div class="slide-icon" aria-hidden="true">🎨</div>
+                            <h2 id="slide-2-title">Sanat ve Yaratıcılık</h2>
+                            <p id="slide-2-desc">Yaratıcılığınızı ortaya çıkarın ve sanatın büyülü dünyasına adım atın.</p>
+                        </div>
+                    </div>
+                    
+                    <div 
+                        class="carousel-slide" 
+                        data-color="#f59e0b"
+                        role="group"
+                        aria-roledescription="slayt"
+                        aria-label="4 / 5"
+                        id="slide-3"
+                        tabindex="-1"
+                        aria-hidden="true"
+                    >
+                        <div class="slide-gradient" aria-hidden="true"></div>
+                        <div class="slide-content">
+                            <div class="slide-icon" aria-hidden="true">🚀</div>
+                            <h2 id="slide-3-title">Teknoloji</h2>
+                            <p id="slide-3-desc">Gelecek teknolojileri ile hayatınızı dönüştürün ve yeni olanakları keşfedin.</p>
+                        </div>
+                    </div>
+                    
+                    <div 
+                        class="carousel-slide" 
+                        data-color="#ef4444"
+                        role="group"
+                        aria-roledescription="slayt"
+                        aria-label="5 / 5"
+                        id="slide-4"
+                        tabindex="-1"
+                        aria-hidden="true"
+                    >
+                        <div class="slide-gradient" aria-hidden="true"></div>
+                        <div class="slide-content">
+                            <div class="slide-icon" aria-hidden="true">✈️</div>
+                            <h2 id="slide-4-title">Seyahat</h2>
+                            <p id="slide-4-desc">Dünyayı keşfedin, yeni kültürler tanıyın ve unutulmaz anılar biriktirin.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button 
+                    class="carousel-arrow carousel-arrow--prev" 
+                    id="prevBtn" 
+                    type="button"
+                    aria-label="Önceki slayta git"
+                    aria-describedby="carouselInstructions"
+                    aria-controls="carouselTrack"
+                >
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18-6-6 6-6"/>
+                    </svg>
+                    <span class="sr-only">Önceki</span>
+                </button>
+                
+                <button 
+                    class="carousel-arrow carousel-arrow--next" 
+                    id="nextBtn" 
+                    type="button"
+                    aria-label="Sonraki slayta git"
+                    aria-describedby="carouselInstructions"
+                    aria-controls="carouselTrack"
+                >
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18 6-6-6-6"/>
+                    </svg>
+                    <span class="sr-only">Sonraki</span>
+                </button>
+
+                <!-- Dots Indicators -->
+                <nav class="carousel-dots" id="carouselDots" role="tablist" aria-label="Slayt seçici">
+                    <button 
+                        class="carousel-dot active" 
+                        data-slide="0" 
+                        type="button"
+                        role="tab"
+                        aria-label="1. slayta git: Doğa ve Huzur"
+                        aria-controls="slide-0"
+                        aria-selected="true"
+                        id="dot-0"
+                    ></button>
+                    <button 
+                        class="carousel-dot" 
+                        data-slide="1" 
+                        type="button"
+                        role="tab"
+                        aria-label="2. slayta git: Şehir Hayatı"
+                        aria-controls="slide-1"
+                        aria-selected="false"
+                        id="dot-1"
+                    ></button>
+                    <button 
+                        class="carousel-dot" 
+                        data-slide="2" 
+                        type="button"
+                        role="tab"
+                        aria-label="3. slayta git: Sanat ve Yaratıcılık"
+                        aria-controls="slide-2"
+                        aria-selected="false"
+                        id="dot-2"
+                    ></button>
+                    <button 
+                        class="carousel-dot" 
+                        data-slide="3" 
+                        type="button"
+                        role="tab"
+                        aria-label="4. slayta git: Teknoloji"
+                        aria-controls="slide-3"
+                        aria-selected="false"
+                        id="dot-3"
+                    ></button>
+                    <button 
+                        class="carousel-dot" 
+                        data-slide="4" 
+                        type="button"
+                        role="tab"
+                        aria-label="5. slayta git: Seyahat"
+                        aria-controls="slide-4"
+                        aria-selected="false"
+                        id="dot-4"
+                    ></button>
+                </nav>
+
+                <!-- Auto-play Control -->
+                <button 
+                    class="carousel-play-pause" 
+                    id="playPauseBtn" 
+                    type="button"
+                    aria-label="Otomatik oynatmayı durdur"
+                    aria-describedby="autoPlayStatus"
+                >
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                    </svg>
+                    <span class="sr-only" id="autoPlayStatus">Otomatik oynatma açık</span>
+                </button>
+
+                <!-- Progress Bar -->
+                <div class="carousel-progress" role="progressbar" aria-label="Carousel ilerleme durumu">
+                    <div class="carousel-progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+            <h3>Erişebilirlik ve Carousel Ayarları</h3>
+            <div class="controls-grid">
+                <fieldset class="control-fieldset">
+                    <legend>Temel Ayarlar</legend>
+                    <label class="control-item">
+                        <input type="checkbox" id="autoPlayToggle" checked aria-describedby="autoPlayHelp">
+                        <span>Otomatik Oynat</span>
+                    </label>
+                    <div id="autoPlayHelp" class="help-text">Slaytlar otomatik olarak geçer</div>
+                    
+                    <label class="control-item">
+                        <input type="checkbox" id="showDotsToggle" checked aria-describedby="dotsHelp">
+                        <span>Nokta Göstergeleri</span>
+                    </label>
+                    <div id="dotsHelp" class="help-text">Alt kısımda slayt göstergeleri</div>
+                </fieldset>
+                
+                <fieldset class="control-fieldset">
+                    <legend>Navigasyon</legend>
+                    <label class="control-item">
+                        <input type="checkbox" id="showArrowsToggle" checked aria-describedby="arrowsHelp">
+                        <span>Ok Tuşları</span>
+                    </label>
+                    <div id="arrowsHelp" class="help-text">Sağ/sol navigasyon butonları</div>
+                    
+                    <label class="control-item">
+                        <input type="checkbox" id="infiniteToggle" checked aria-describedby="infiniteHelp">
+                        <span>Sonsuz Döngü</span>
+                    </label>
+                    <div id="infiniteHelp" class="help-text">Son slayttan sonra başa döner</div>
+                </fieldset>
+            </div>
+            
+            <div class="control-item">
+                <label for="intervalRange">
+                    Otomatik Oynatma Aralığı: 
+                    <span id="intervalValue" aria-live="polite">4000ms</span>
+                </label>
+                <input 
+                    type="range" 
+                    id="intervalRange" 
+                    min="1000" 
+                    max="8000" 
+                    step="500" 
+                    value="4000"
+                    aria-describedby="intervalHelp"
+                >
+                <div id="intervalHelp" class="help-text">Slaytlar arası geçiş süresi</div>
+            </div>
+        </div>
+
+        <!-- Accessibility Features -->
+        <div class="accessibility-panel">
+            <h3>🔧 Kullanılan Erişebilirlik Özellikleri</h3>
+            <div class="accessibility-grid">
+                <div class="accessibility-feature">
+                    <h4>ARIA Roles</h4>
+                    <ul>
+                        <li><code>role="region"</code> - Ana carousel bölgesi</li>
+                        <li><code>role="group"</code> - Slayt grupları</li>
+                        <li><code>role="tab"</code> - Nokta göstergeleri</li>
+                        <li><code>role="tablist"</code> - Tab listesi</li>
+                        <li><code>role="progressbar"</code> - İlerleme çubuğu</li>
+                    </ul>
+                </div>
+                
+                <div class="accessibility-feature">
+                    <h4>ARIA Properties</h4>
+                    <ul>
+                        <li><code>aria-label</code> - Element açıklaması</li>
+                        <li><code>aria-selected</code> - Seçili durumu</li>
+                        <li><code>aria-hidden</code> - Gizli elementler</li>
+                        <li><code>aria-live</code> - Dinamik güncellemeler</li>
+                        <li><code>aria-controls</code> - Kontrol ilişkisi</li>
+                    </ul>
+                </div>
+                
+                <div class="accessibility-feature">
+                    <h4>Klavye Desteği</h4>
+                    <ul>
+                        <li><kbd>←</kbd> <kbd>→</kbd> Ok tuşları - Navigasyon</li>
+                        <li><kbd>Space</kbd> Boşluk - Oynat/Durdur</li>
+                        <li><kbd>Tab</kbd> Sekme - Element gezinme</li>
+                        <li><kbd>Enter</kbd> Enter - Buton aktivasyonu</li>
+                        <li><kbd>Home</kbd> <kbd>End</kbd> İlk/Son slayt</li>
+                    </ul>
+                </div>
+                
+                <div class="accessibility-feature">
+                    <h4>Ekran Okuyucu</h4>
+                    <ul>
+                        <li>Slayt değişiklik duyuruları</li>
+                        <li>İçerik açıklamaları</li>
+                        <li>Navigasyon yönergeleri</li>
+                        <li>Durum bilgileri</li>
+                        <li>Semantic HTML yapısı</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        
+    </div>
+
+    <script src="carousel.js"></script>
+</body>
+</html>
