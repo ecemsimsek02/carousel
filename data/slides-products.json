@@ -1,0 +1,16 @@
+[
+  {
+    "id": "product-1",
+    "title": "Premium Kahve",
+    "description": "El seçimi kahve çekirdekleri ile hazırlanmış özel karışım.",
+    "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&h=800&fit=crop&crop=center",
+    "altText": "Aromatic coffee beans and cup"
+  },
+  {
+    "id": "product-2",
+    "title": "Organik Çay",
+    "description": "Doğal ve sağlıklı organik çay çeşitleri.",
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop&crop=center",
+    "altText": "Fresh organic tea leaves"
+  }
+]

@@ -1,19 +1,20 @@
+"use strict";
 // carousel.ts - TypeScript Interface'leri ve Type Definitions
 class AccessibleCarousel {
     constructor(containerSelector, customSettings) {
-        this.slides = [];
-        this.dots = [];
-        this.prevBtn = null;
+        this.slides = []; // Tüm slayt öğelerinin tutulduğu bir dizi
+        this.dots = []; //Slaytları temsil eden küçük navigasyon noktalarının (butonların) dizisi
+        this.prevBtn = null; //“Önceki” ve “Sonraki” slayta gitmek için butonlar
         this.nextBtn = null;
-        this.playPauseBtn = null;
-        this.progressBar = null;
+        this.playPauseBtn = null; //Carousel’in otomatik oynamasını durdur/başlat için buton
+        this.progressBar = null; //Slayt süresini gösteren bir ilerleme çubuğu
         // State
-        this.currentIndex = 0;
-        this.isTransitioning = false;
-        this.autoPlayInterval = null;
-        this.touchStartX = 0;
+        this.currentIndex = 0; //Şu anda aktif olan slaytın indexi
+        this.isTransitioning = false; //Slayt geçişi olurken animasyon devam ediyor mu?
+        this.autoPlayInterval = null; //setInterval’ın ID’si burada tutulacak
+        this.touchStartX = 0; //Dokunmatik cihazlarda kaydırma hareketi için başlangıç ve bitiş X koordinatları
         this.touchEndX = 0;
-        this.isPlaying = true;
+        this.isPlaying = true; //Carousel şu an otomatik oynuyor mu?
         // Settings
         this.settings = {
             autoPlay: true,
@@ -37,14 +38,14 @@ class AccessibleCarousel {
             throw new Error('Carousel container not found: ' + containerSelector);
         }
         this.container = container;
-        // Merge custom settings - ES5 uyumlu
+        // Merge custom settings 
         if (customSettings) {
-            this.settings = this.mergeObjects(this.settings, customSettings);
+            this.settings = this.mergeObjects(this.settings, customSettings); //özel ayar gönderilmişse varsayılan ayarlar ile birleştir
         }
-        this.initializeElements();
-        this.init();
+        this.initializeElements(); //HTML ögeleri bulunuyor
+        this.init(); //carousel başlatılıyor
     }
-    // ES5 uyumlu object merge
+    // object merge
     mergeObjects(target, source) {
         const result = {};
         // Copy target properties
@@ -61,7 +62,7 @@ class AccessibleCarousel {
         }
         return result;
     }
-    // ES5 uyumlu NodeList to Array conversion
+    // NodeList to Array conversion
     nodeListToArray(nodeList) {
         const array = [];
         for (let i = 0; i < nodeList.length; i++) {
@@ -69,7 +70,7 @@ class AccessibleCarousel {
         }
         return array;
     }
-    // ES5 uyumlu Array.includes replacement
+    //  Array.includes replacement
     arrayContains(array, searchElement) {
         for (let i = 0; i < array.length; i++) {
             if (array[i] === searchElement) {
@@ -103,8 +104,8 @@ class AccessibleCarousel {
             announcements = document.createElement('div');
             announcements.id = 'carouselAnnouncements';
             announcements.className = 'sr-only';
-            announcements.setAttribute('aria-live', 'polite');
-            announcements.setAttribute('aria-atomic', 'true');
+            announcements.setAttribute('aria-live', 'polite'); //içerik değişirse ekran okuyucuya “uygun bir zamanda” bildir
+            announcements.setAttribute('aria-atomic', 'true'); //değişiklik olduğunda tüm içeriği oku
             announcements.style.position = 'absolute';
             announcements.style.left = '-10000px';
             announcements.style.width = '1px';
@@ -146,7 +147,7 @@ class AccessibleCarousel {
         if (this.playPauseBtn) {
             this.playPauseBtn.addEventListener('click', boundToggleAutoPlay);
         }
-        // Dots
+        // Her bir nokta (.carousel-dot) için click event atanıyor.
         for (let i = 0; i < this.dots.length; i++) {
             const dot = this.dots[i];
             const index = i;
@@ -157,14 +158,14 @@ class AccessibleCarousel {
                 dot.addEventListener('click', boundGoToSlide);
             }
         }
-        // Keyboard navigation
+        // Keyboard events
         this.container.addEventListener('keydown', boundHandleKeyDown);
-        // Mouse events
+        // Mouse events  Fareyle üzerine gelince autoplay durur, çıkınca tekrar başlar
         if (this.settings.pauseOnHover) {
             this.container.addEventListener('mouseenter', boundPauseAutoPlay);
             this.container.addEventListener('mouseleave', boundResumeAutoPlay);
         }
-        // Focus events
+        // Focus events  Klavye ile carousel’e odaklanınca autoplay durur, çıkınca tekrar başlar
         if (this.settings.pauseOnFocus) {
             this.container.addEventListener('focusin', boundPauseAutoPlay);
             this.container.addEventListener('focusout', boundResumeAutoPlay);
@@ -173,9 +174,10 @@ class AccessibleCarousel {
         this.container.addEventListener('touchstart', boundHandleTouchStart, { passive: true });
         this.container.addEventListener('touchmove', boundHandleTouchMove, { passive: true });
         this.container.addEventListener('touchend', boundHandleTouchEnd);
-        // Visibility API
+        // Visibility API  Sekme gizlendiğinde autoplay durur, geri gelince devam eder
         document.addEventListener('visibilitychange', boundHandleVisibilityChange);
     }
+    //Kullanıcı sekmeden ayrıldığında autoplay duruyor
     handleVisibilityChange() {
         if (document.hidden) {
             this.pauseAutoPlay();
@@ -247,7 +249,7 @@ class AccessibleCarousel {
             console.warn('Error updating ARIA attributes:', error);
         }
     }
-    // ES5 uyumlu classList.add replacement
+    //  classList.add replacement
     addClass(element, className) {
         if (element.classList) {
             element.classList.add(className);
@@ -259,7 +261,7 @@ class AccessibleCarousel {
             }
         }
     }
-    // ES5 uyumlu classList.remove replacement
+    // classList.remove replacement (eski tarayıcı uyumluluğu için)
     removeClass(element, className) {
         if (element.classList) {
             element.classList.remove(className);
@@ -275,6 +277,7 @@ class AccessibleCarousel {
             element.className = filteredClasses.join(' ');
         }
     }
+    //Sadece aktif slaytın içindeki buton, link gibi etkileşimli öğeler odaklanabilir
     manageFocus() {
         for (let i = 0; i < this.slides.length; i++) {
             const slide = this.slides[i];
@@ -535,7 +538,7 @@ class AccessibleCarousel {
     }
     updateSettings(newSettings) {
         this.settings = this.mergeObjects(this.settings, newSettings);
-        if (this.settings.autoPlay && this.isPlaying) {
+        if (this.settings.autoPlay && this.isPlaying) { //yeni ayarların geçerli olması için otomatik oynatmayı durdur ve tekrar başlat
             this.stopAutoPlay();
             this.startAutoPlay();
         }
@@ -563,6 +566,5 @@ document.addEventListener('DOMContentLoaded', function () {
         console.error('Failed to initialize carousel:', error);
     }
 });
-// Export for module usage (if using modules)
-export default AccessibleCarousel;
-//# sourceMappingURL=carousel.js.map
+//export default AccessibleCarousel;
+//export type { CarouselSettings, SlideData };

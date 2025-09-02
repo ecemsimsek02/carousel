@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Initialize Carousel Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .demo-title {
+            text-align: center;
+            color: #1e293b;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .demo-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        .carousel-section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-description {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .usage-example {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+
+        .controls button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .controls button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .demo-title {
+                font-size: 2rem;
+            }
+            
+            .carousel-section {
+                padding: 1rem;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1 class="demo-title">🎠 Auto-Initialize Carousel</h1>
+        <p class="demo-subtitle">
+            HTML attribute tabanlı otomatik carousel sistem - sadece CSS class ve data attribute'lar yeterli!
+        </p>
+
+        <!-- Test Controls -->
+        <div class="controls">
+            <button id="addCarousel">➕ Yeni Carousel Ekle</button>
+            <button id="removeCarousel">➖ Son Carousel'i Kaldır</button>
+            <button id="showInfo">📊 Carousel Bilgileri</button>
+        </div>
+
+        <!-- Ana Sayfa Carousel - JSON dosyasından -->
+        <section class="carousel-section">
+            <h2 class="section-title">
+                🏠 Ana Sayfa Carousel (JSON Dosyasından)
+            </h2>
+            <p class="section-description">
+                <span class="highlight">data-source</span> attribute ile JSON dosyasından veri yükleniyor. 
+                Tam özellikli carousel - 5 saniye interval, 500px yükseklik.
+            </p>
+            
+            <!-- Bu div otomatik olarak carousel olacak -->
+            <div class="carousel" 
+                 data-source="./data/slides-home.json"
+                 data-carousel-id="home-carousel"
+                 data-duration="5000"
+                 data-height="500px"
+                 data-autoplay="true"
+                 data-infinite="true"
+                 data-show-dots="true"
+                 data-show-arrows="true"
+                 data-show-progress="true"
+                 data-show-play-pause="true"
+                 data-pause-on-hover="true"
+                 data-theme="default">
+            </div>
+            
+            <div class="usage-example">
+&lt;div class="carousel" 
+     data-source="./data/slides-home.json"
+     data-carousel-id="home-carousel"
+     data-duration="5000"
+     data-height="500px"
+     data-autoplay="true"&gt;
+&lt;/div&gt;
+            </div>
+        </section>
+
+        <!-- Ürün Carousel - Kompakt tema -->
+        <section class="carousel-section">
+            <h2 class="section-title">
+                🛍️ Ürün Carousel (Kompakt Tema)
+            </h2>
+            <p class="section-description">
+                <span class="highlight">data-theme="compact"</span> ile kompakt görünüm. 
+                Otomatik oynatma kapalı, infinite scroll kapalı.
+            </p>
+            
+            <div class="carousel" 
+                 data-source="./data/slides-products.json"
+                 data-carousel-id="products-carousel"
+                 data-theme="compact"
+                 data-height="350px"
+                 data-autoplay="false"
+                 data-infinite="false"
+                 data-show-play-pause="false">
+            </div>
+            
+            <div class="usage-example">
+&lt;div class="carousel" 
+     data-source="./data/slides-products.json"
+     data-theme="compact"
+     data-height="350px"
+     data-autoplay="false"
+     data-infinite="false"&gt;
+&lt;/div&gt;
+            </div>
+        </section>
+
+        <!-- Minimal Carousel - Inline data -->
+        <section class="carousel-section">
+            <h2 class="section-title">
+                💬 Testimonial Carousel (Inline Data)
+            </h2>
+            <p class="section-description">
+                <span class="highlight">data-slides</span> attribute ile JSON dosyası olmadan direkt veri. 
+                Minimal tema - sadece slaytlar görünür.
+            </p>
+            
+            <div class="carousel" 
+                 data-slides='[
+                     {
+                         "title": "Mükemmel Hizmet",
+                         "description": "Aldığım hizmetten son derece memnunum. Profesyonel yaklaşım ve kaliteli sonuçlar.",
+                         "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop&crop=face",
+                         "altText": "Mutlu müşteri - Ahmet Yılmaz"
+                     },
+                     {
+                         "title": "Harika Deneyim",
+                         "description": "Baştan sona harika bir deneyim yaşadım. Kesinlikle tavsiye ederim.",
+                         "image": "https://images.unsplash.com/photo-1494790108755-2616c6b129b6?w=800&h=800&fit=crop&crop=face",
+                         "altText": "Mutlu müşteri - Ayşe Demir"
+                     },
+                     {
+                         "title": "Çok Başarılı",
+                         "description": "Beklentilerimi aştılar. Çok başarılı bir ekip ve mükemmel bir hizmet.",
+                         "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&h=800&fit=crop&crop=face",
+                         "altText": "Mutlu müşteri - Mehmet Kaya"
+                     }
+                 ]'
+                 data-carousel-id="testimonials-carousel"
+                 data-theme="minimal"
+                 data-height="300px"
+                 data-duration="6000"
+                 data-pause-on-hover="false">
+            </div>
+            
+            <div class="usage-example">
+&lt;div class="carousel" 
+     data-slides='[{...}, {...}]'
+     data-theme="minimal"
+     data-height="300px"
+     data-duration="6000"&gt;
+&lt;/div&gt;
+            </div>
+        </section>
+
+        <!-- Attribute Referansı -->
+        <section class="carousel-section">
+            <h2 class="section-title">
+                📖 Attribute Referansı
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div>
+                    <h4 style="color: #374151; margin-bottom: 0.5rem;">📁 Veri Kaynağı</h4>
+                    <ul style="list-style: none; padding: 0; color: #6b7280;">
+                        <li><code>data-source</code> - JSON dosyası yolu</li>
+                        <li><code>data-slides</code> - Inline JSON verisi</li>
+                        <li><code>data-carousel-id</code> - Unique ID</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #374151; margin-bottom: 0.5rem;">⏱️ Zamanlama</h4>
+                    <ul style="list-style: none; padding: 0; color: #6b7280;">
+                        <li><code>data-duration</code> - Süre (ms)</li>
+                        <li><code>data-autoplay</code> - true/false</li>
+                        <li><code>data-infinite</code> - true/false</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #374151; margin-bottom: 0.5rem;">🎮 UI Kontrolleri</h4>
+                    <ul style="list-style: none; padding: 0; color: #6b7280;">
+                        <li><code>data-show-dots</code> - true/false</li>
+                        <li><code>data-show-arrows</code> - true/false</li>
+                        <li><code>data-show-progress</code> - true/false</li>
+                        <li><code>data-show-play-pause</code> - true/false</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: #374151; margin-bottom: 0.5rem;">🎨 Görünüm & Davranış</h4>
+                    <ul style="list-style: none; padding: 0; color: #6b7280;">
+                        <li><code>data-theme</code> - default/minimal/compact</li>
+                        <li><code>data-height</code> - CSS height değeri</li>
+                        <li><code>data-pause-on-hover</code> - true/false</li>
+                        <li><code>data-pause-on-focus</code> - true/false</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Carousel sistemi otomatik başlatılacak -->
+    <script type="module">
+        // Auto-carousel script'ini import et
+        import './src/auto-carousel.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const addCarouselBtn = document.getElementById('addCarousel');
+            const removeCarouselBtn = document.getElementById('removeCarousel');
+            const showInfoBtn = document.getElementById('showInfo');
+            
+            let carouselCounter = 1;
+
+            // Yeni carousel ekle
+            addCarouselBtn.addEventListener('click', () => {
+                const container = document.querySelector('.demo-container');
+                const newCarouselSection = document.createElement('section');
+                newCarouselSection.className = 'carousel-section';
+                newCarouselSection.innerHTML = `
+                    <h2 class="section-title">
+                        🆕 Dinamik Carousel ${carouselCounter}
+                    </h2>
+                    <p class="section-description">
+                        JavaScript ile dinamik olarak eklenen carousel. Otomatik olarak algılandı ve başlatıldı!
+                    </p>
+                    
+                    <div class="carousel" 
+                         data-slides='[
+                             {
+                                 "title": "Dinamik Slayt 1",
+                                 "description": "JavaScript ile eklenen carousel slaytı ${carouselCounter}",
+                                 "image": "https://images.unsplash.com/photo-${1500000000000 + carouselCounter}?w=1200&h=800&fit=crop",
+                                 "altText": "Dinamik slayt ${carouselCounter}"
+                             },
+                             {
+                                 "title": "Dinamik Slayt 2", 
+                                 "description": "İkinci dinamik slayt - otomatik algılandı",
+                                 "image": "https://images.unsplash.com/photo-${1500000000001 + carouselCounter}?w=1200&h=800&fit=crop",
+                                 "altText": "Dinamik slayt ${carouselCounter}-2"
+                             }
+                         ]'
+                         data-carousel-id="dynamic-carousel-${carouselCounter}"
+                         data-duration="3000"
+                         data-height="400px"
+                         data-theme="${carouselCounter % 2 === 0 ? 'compact' : 'default'}"
+                         data-autoplay="true">
+                    </div>
+                    
+                    <div class="usage-example">
+// JavaScript ile eklenen carousel otomatik algılandı!
+const newDiv = document.createElement('div');
+newDiv.className = 'carousel';
+newDiv.setAttribute('data-slides', '[...]');
+document.body.appendChild(newDiv);
+// MutationObserver otomatik olarak başlatacak!
+                    </div>
+                `;
+                
+                container.appendChild(newCarouselSection);
+                carouselCounter++;
+                
+                // Scroll to new carousel
+                newCarouselSection.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // Son carousel'i kaldır
+            removeCarouselBtn.addEventListener('click', () => {
+                const sections = document.querySelectorAll('.carousel-section');
+                const lastSection = sections[sections.length - 1];
+                
+                // Sadece dinamik eklenenler kaldırılabilir (title'ında "Dinamik" geçen)
+                if (lastSection && lastSection.innerHTML.includes('Dinamik Carousel')) {
+                    lastSection.remove();
+                    carouselCounter = Math.max(1, carouselCounter - 1);
+                } else {
+                    alert('Kaldırılacak dinamik carousel bulunamadı!');
+                }
+            });
+
+            // Carousel bilgilerini göster
+            showInfoBtn.addEventListener('click', () => {
+                const carousels = window.carousels || {};
+                const carouselCount = Object.keys(carousels).length;
+                
+                let info = `🎠 Aktif Carousel Sayısı: ${carouselCount}\n\n`;
+                
+                Object.entries(carousels).forEach(([id, carousel]) => {
+                    info += `📍 ${id}:\n`;
+                    info += `   • Slayt: ${carousel.getCurrentSlide ? carousel.getCurrentSlide() + 1 : '?'}\n`;
+                    info += `   • Toplam: ${carousel.getTotalSlides ? carousel.getTotalSlides() : '?'}\n`;
+                    info += `   • Tema: ${carousel.config?.theme || 'bilinmiyor'}\n\n`;
+                });
+                
+                alert(info);
+            });
+
+            // Console'a bilgi mesajı
+            setTimeout(() => {
+                console.log('🎠 Auto-Carousel Demo Ready!');
+                console.log('window.carousels ile tüm carousel\'lara erişebilirsiniz');
+                console.log('Carousel Manager MutationObserver ile çalışıyor');
+                
+                if (window.carousels) {
+                    console.log('Aktif carousels:', Object.keys(window.carousels));
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

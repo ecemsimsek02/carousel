@@ -65,6 +65,3 @@ declare class AccessibleCarousel {
     getTotalSlides(): number;
     getSettings(): CarouselSettings;
 }
-export default AccessibleCarousel;
-export type { CarouselSettings, SlideData };
-//# sourceMappingURL=carousel.d.ts.map

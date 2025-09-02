@@ -1,0 +1,29 @@
+[
+  {
+    "id": "home-1",
+    "title": "Doğa ve Huzur",
+    "description": "Doğanın büyüleyici güzelliği ve sakinleştirici etkisi ile iç huzuru bulun.",
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&h=800&fit=crop&crop=center",
+    "altText": "Yeşil orman manzarası ve doğal güzellik",
+    "link": "https://example.com/nature",
+    "cta": "Keşfet"
+  },
+  {
+    "id": "home-2",
+    "title": "Şehir Hayatı",
+    "description": "Modern şehir yaşamının dinamizmi ve sınırsız olanakları keşfedin.",
+    "image": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&h=800&fit=crop&crop=center",
+    "altText": "Modern şehir silueti ve gökdelenler",
+    "link": "https://example.com/city",
+    "cta": "Daha Fazla"
+  },
+  {
+    "id": "home-3",
+    "title": "Teknoloji",
+    "description": "Gelecek teknolojileri ile hayatınızı dönüştürün ve yeni olanakları keşfedin.",
+    "image": "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=1200&h=800&fit=crop&crop=center",
+    "altText": "Futuristik teknoloji ve dijital interface",
+    "link": "https://example.com/tech",
+    "cta": "İncele"
+  }
+]
